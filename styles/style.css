@@ -2,4 +2,336 @@
 
 .page {
   /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  background-image: var(--bg-image);
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-color: var(--bg-color);
+  font-family: var(--font-family);
+  font-size: var(--main-text-size);
+  color: var(--text-color);
+}
+
+.header {
+  grid-template-columns: minmax(0, 1fr);
+  inline-size: 100%;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  align-items: center;
+  block-size: 100vh;
+  min-block-size: 668px;
+  padding: var(--main-gap);
+}
+
+.decorated-zone {
+  position: relative;
+}
+
+.decorated-zone::before {
+  content: "";
+  position: absolute;
+  inline-size: 25px;
+  block-size: 25px;
+  border-inline-end: 1px solid var(--nav-color);
+  border-block-start: 1px solid var(--nav-color);
+  inset-inline-end: var(--main-gap);
+  inset-block-start: var(--main-gap);
+}
+
+.decorated-zone::after {
+  content: "";
+  position: absolute;
+  inline-size: 25px;
+  block-size: 25px;
+  border-inline-start: 1px solid var(--nav-color);
+  border-block-end: 1px solid var(--nav-color);
+  inset-inline-start: var(--main-gap);
+  inset-block-end: var(--main-gap);
+}
+
+.header__logo,
+.footer__logo {
+  color: var(--title-color);
+  font-weight: 700;
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  line-height: 0.825;
+}
+
+.header__logo {
+  justify-self: start;
+  text-shadow: 4px 4px 0 var(--accent-color);
+}
+
+.header__theme-menu {
+  justify-self: end;
+  align-self: center;
+}
+
+.header__theme-menu-list {
+  display: grid;
+  gap: var(--small-gap);
+}
+
+.header__theme-menu-button {
+  position: relative;
+  display: block;
+  border: 1px solid transparent;
+  inline-size: 70px;
+  block-size: 26px;
+  padding: 0;
+  color: var(--nav-color);
+  line-height: 1;
+  text-transform: lowercase;
+  background-color: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+
+.header__theme-menu-button:focus {
+  outline: none;
+}
+
+.header__theme-menu-button:focus-visible {
+  border-block-end-color: currentColor;
+}
+
+.header__theme-menu-button:hover {
+  border-color: var(--nav-hover-color);
+}
+
+.header__theme-menu-button_active {
+  border-color: currentColor;
+  pointer-events: none;
+}
+
+.header__rec {
+  position: absolute;
+  inset-block-start: var(--main-gap);
+  inset-inline-end: calc(var(--main-gap) + 9px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent-color);
+  line-height: 25px;
+  text-transform: uppercase;
+}
+
+.header__rec::after {
+  content: "";
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  box-shadow: 0 0 4px 2px var(--accent-color);
+}
+
+.header__paragraph {
+  font-size: var(--main-text-size);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.title-decor {
+  background-color: var(--accent-color);
+  color: var(--decor-text-color);
+}
+
+.content {
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  gap: 50px;
+  padding-block: 40px;
+  padding-inline: var(--main-gap);
+}
+
+.content-section {
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  gap: 20px;
+}
+
+.content-section__title {
+  color: var(--section-title-color);
+  font-size: var(--main-text-size);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.text-blocks,
+.text-blocks__main-content {
+  display: grid;
+  gap: 20px;
+}
+
+.text-block {
+  display: grid;
+  gap: var(--small-gap);
+}
+
+.text-block__heading,
+.text-blocks__heading,
+.text-blocks__subheading {
+  font-size: var(--main-text-size);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.text-blocks__subheading {
+  font-weight: 400;
+}
+
+.text-block__paragraph,
+.text-blocks__paragraph {
+  font-size: var(--main-text-size);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.content__link {
+  text-decoration: none;
+  text-shadow: 2px 2px 0 var(--accent-color);
+}
+
+.content__link:hover {
+  border-block-end: 1px solid currentColor;
+}
+
+.content__link:focus {
+  outline: none;
+}
+
+.content__link:focus-visible {
+  outline: 1px solid currentColor;
+}
+
+.grid {
+  gap: var(--main-gap);
+}
+
+.grid-heading {
+  font-size: var(--main-text-size);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.grid__image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  object-fit: cover;
+}
+
+.footer {
+  display: grid;
+  place-items: center;
+  block-size: 100vh;
+  min-block-size: 668px;
+  padding: var(--main-gap);
+}
+
+.footer__logo {
+  text-shadow: 2px 2px 0 var(--accent-color);
+}
+
+@media (width >= 768px) {
+  :root {
+    --main-gap: 20px;
+  }
+
+  .header__logo,
+  .footer__logo {
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+  }
+
+  .header__logo {
+    margin-inline-start: calc(-1 * var(--main-gap));
+  }
+
+  .header__text {
+    justify-self: end;
+    inline-size: 50%;
+  }
+
+  .content {
+    gap: 80px;
+    padding-block: 60px;
+  }
+
+  .why,
+  .advices {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
+  }
+
+  .why .text-blocks,
+  .advices .text-blocks {
+    grid-column: 2 / -1;
+  }
+
+  .causes .content-section__title {
+    max-inline-size: calc((100% - 20px) / 3);
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "heading heading heading"
+      "sunset sunset ice-cream"
+      "tape books ice-cream"
+      "tape street street";
+  }
+
+  .grid-heading {
+    grid-area: heading;
+  }
+
+  .grid__image {
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  .grid__image:nth-of-type(1) {
+    grid-area: sunset;
+  }
+
+  .grid__image:nth-of-type(2) {
+    grid-area: ice-cream;
+  }
+
+  .grid__image:nth-of-type(3) {
+    grid-area: tape;
+  }
+
+  .grid__image:nth-of-type(4) {
+    grid-area: books;
+  }
+
+  .grid__image:nth-of-type(5) {
+    grid-area: street;
+  }
+}
+
+@media (width >= 1024px) {
+  .header__theme-menu {
+    justify-self: center;
+    align-self: start;
+  }
+
+  .header__theme-menu-list {
+    grid-auto-flow: column;
+  }
+
+  .causes .text-blocks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .why,
+  .advices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .causes .content-section__title {
+    max-inline-size: calc((100% - 40px) / 3);
+  }
 }

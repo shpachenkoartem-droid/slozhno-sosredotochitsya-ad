@@ -2,3 +2,21 @@
   Переменные для вашего проекта
   и их переопределение под различные устройства
 */
+
+:root {
+  color-scheme: dark;
+  --bg-image: url("../images/cover-image-dark.png");
+  --bg-color: #000028;
+  --accent-color: #ff0070;
+  --title-color: #db00ff;
+  --decor-text-color: #000028;
+  --nav-color: #ff0070;
+  --nav-hover-color: rgb(255 0 112 / 0.4);
+  --text-color: #f1b2ce;
+  --section-title-color: #ff0070;
+  --footer-shadow-desktop: #ff0070;
+  --font-family: "IBM Plex mono", monospace;
+  --main-gap: 10px;
+  --small-gap: 10px;
+  --main-text-size: 18px;
+}
